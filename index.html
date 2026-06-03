@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard UMKM Premium</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="brand">
+        <h2>UMKM<span>Pro</span></h2>
+    </div>
+
+    <nav>
+        <button class="nav-btn active" data-page="dashboard">Dashboard</button>
+        <button class="nav-btn" data-page="produk">Produk</button>
+        <button class="nav-btn" data-page="transaksi">Transaksi</button>
+        <button class="nav-btn" data-page="keranjang">Keranjang</button>
+        <button class="nav-btn" data-page="riwayat">Riwayat</button>
+        <button class="nav-btn" data-page="pelanggan">Pelanggan</button>
+        <button class="nav-btn" data-page="laporan">Laporan</button>
+    </nav>
+
+    <div class="sidebar-footer">
+        <small>Offline System • LocalStorage</small>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+        <h1 id="pageTitle">Dashboard</h1>
+
+        <div class="topbar-actions">
+            <input type="date" id="dateFilter">
+            <input type="text" id="searchCustomer" placeholder="Cari pelanggan...">
+            <button id="exportCSV">Export CSV</button>
+            <button id="closeDay">Tutup Hari</button>
+        </div>
+    </div>
+
+    <!-- DASHBOARD PAGE -->
+    <section class="page active" id="dashboard">
+
+        <div class="stats-grid">
+
+            <div class="card">
+                <h3>Total Penjualan</h3>
+                <p id="totalPenjualan">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Jumlah Transaksi</h3>
+                <p id="totalTransaksi">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Produk Terlaris</h3>
+                <p id="produkTerlaris">-</p>
+            </div>
+
+            <div class="card">
+                <h3>Ranking Pelanggan</h3>
+                <p id="topPelanggan">-</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PRODUK -->
+    <section class="page" id="produk">
+        <h2>Manajemen Produk</h2>
+
+        <div class="form-box">
+            <input type="text" id="namaProduk" placeholder="Nama produk">
+            <input type="number" id="hargaProduk" placeholder="Harga">
+            <button id="addProduk">Tambah</button>
+        </div>
+
+        <div class="list" id="listProduk"></div>
+    </section>
+
+    <!-- TRANSAKSI -->
+    <section class="page" id="transaksi">
+        <h2>Transaksi</h2>
+
+        <div class="transaksi-box">
+
+            <div class="produk-list" id="produkList"></div>
+
+            <div class="cart-box">
+                <h3>Keranjang</h3>
+                <div id="cartItems"></div>
+
+                <div class="checkout">
+                    <p>Total: <span id="cartTotal">0</span></p>
+
+                    <input type="text" id="namaPelanggan" placeholder="Nama pelanggan">
+                    <input type="number" id="bayar" placeholder="Uang bayar">
+
+                    <button id="checkoutBtn">Checkout</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- KERANJANG -->
+    <section class="page" id="keranjang">
+        <h2>Keranjang Detail</h2>
+        <div id="keranjangDetail"></div>
+    </section>
+
+    <!-- RIWAYAT -->
+    <section class="page" id="riwayat">
+        <h2>Riwayat Transaksi</h2>
+        <div id="riwayatList"></div>
+    </section>
+
+    <!-- PELANGGAN -->
+    <section class="page" id="pelanggan">
+        <h2>Ranking Pelanggan</h2>
+        <div id="rankingPelanggan"></div>
+    </section>
+
+    <!-- LAPORAN -->
+    <section class="page" id="laporan">
+        <h2>Laporan Harian</h2>
+        <div id="laporanBox"></div>
+    </section>
+
+</div>
+
+<!-- SCRIPT -->
+<script src="script.js"></script>
+
+</body>
+</html>
